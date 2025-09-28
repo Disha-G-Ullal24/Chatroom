@@ -1,0 +1,109 @@
+/* Professional, colorful chatroom style */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #6dd5ed 0%, #2193b0 100%);
+  min-height: 100vh;
+  margin: 0;
+  text-align: center;
+  color: #222;
+  position: relative;
+  overflow-x: hidden;
+}
+
+h2 {
+  margin-top: 30px;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(33,147,176,0.2);
+}
+
+#chatWindow {
+  width: 80%;
+  max-width: 600px;
+  height: 350px;
+  margin: 30px auto 20px auto;
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 4px 24px rgba(33,147,176,0.15);
+  overflow-y: auto;
+  padding: 18px 16px;
+  background: rgba(255,255,255,0.95);
+  scroll-behavior: smooth;
+  position: relative;
+  z-index: 1;
+}
+
+#chatWindow div {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f8ffae 0%, #43cea2 100%);
+  box-shadow: 0 2px 8px rgba(67,206,162,0.07);
+  text-align: left;
+  word-break: break-word;
+}
+
+input[type="text"] {
+  padding: 8px 12px;
+  margin: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid #43cea2;
+  outline: none;
+  font-size: 1rem;
+  width: 180px;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #2193b0;
+}
+
+button {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(33,147,176,0.12);
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #2193b0 0%, #43cea2 100%);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: #eee;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #43cea2;
+  border-radius: 8px;
+}
+
+/* Emoji doodles around chatroom */
+.doodle {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.doodle1 { top: 60px; left: 10vw; }
+.doodle2 { top: 120px; right: 12vw; }
+.doodle3 { bottom: 80px; left: 15vw; }
+.doodle4 { bottom: 40px; right: 18vw; }
+.doodle5 { top: 50%; left: 3vw; transform: translateY(-50%); }
+.doodle6 { top: 50%; right: 5vw; transform: translateY(-50%); }
+
+/* Make sure main content is above doodles */
+body > *:not(.doodle) {
+  position: relative;
+  z-index: 1;
+}

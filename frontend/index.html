@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatroom Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Emoji doodles around the chatroom -->
+  <span class="doodle doodle1">💬</span>
+  <span class="doodle doodle2">🎨</span>
+  <span class="doodle doodle3">😄</span>
+  <span class="doodle doodle4">🌟</span>
+  <span class="doodle doodle5">🗨️</span>
+  <span class="doodle doodle6">✨</span>
+
+  <h2>Chatroom Website</h2>
+
+  <!-- Auth Section -->
+  <div id="authSection">
+    <input type="text" id="authUsername" placeholder="Username">
+    <input type="password" id="authPassword" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
+    <div id="authMsg"></div>
+  </div>
+
+  <!-- Profile Section -->
+  <div id="profileSection" style="display:none;">
+    <span id="profileUsername"></span>
+    <button onclick="logout()">Logout</button>
+    <hr>
+    <h3>Users Online</h3>
+    <ul id="userList"></ul>
+    <hr>
+    <div id="chatWith" style="display:none;">
+      <h4>Chatting with <span id="chatWithUser"></span></h4>
+      <div id="chatWindow"></div>
+      <input type="text" id="messageInput" placeholder="Type a message">
+      <button onclick="sendPrivateMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
